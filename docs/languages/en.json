@@ -1621,6 +1621,10 @@
     "plex.hoursMinutes": "{h}h {m}m",
     "plex.timeLeft": "{time} left",
     "plex.special": "Special {n}",
-    "plex.episode": "S{season} · E{episode}"
+    "plex.episode": "S{season} · E{episode}",
+    "pref.quietFade.label": "Quiet mode: dim style",
+    "pref.quietFade.desc": "Darken dims the whole screen. Fade the widgets keeps the wallpaper bright, dims the clock and hides the date and weather.",
+    "pref.quietFade.darken": "Darken",
+    "pref.quietFade.fade": "Fade the widgets"
   }
 }

@@ -1629,6 +1629,11 @@ export const en = {
 	'plex.timeLeft': '{time} left',
 	'plex.special': 'Special {n}',
 	'plex.episode': 'S{season} · E{episode}',
+	// quiet mode: dim style
+	'pref.quietFade.label': 'Quiet mode: dim style',
+	'pref.quietFade.desc': 'Darken dims the whole screen. Fade the widgets keeps the wallpaper bright, dims the clock and hides the date and weather.',
+	'pref.quietFade.darken': 'Darken',
+	'pref.quietFade.fade': 'Fade the widgets',
 } as const;
 
 export type Key = keyof typeof en;

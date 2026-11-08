@@ -1066,3 +1066,9 @@ html.videowall .homeprev .wallpaper__layer, html.videoblack .homeprev .wallpaper
 .plex-link__status { color: var(--color-text-primary); }
 /* the favourites row after Continue Watching is not the new second row: no fade-in when Down opens the rows */
 .rows--fav-open .row.continue + .row { -webkit-animation: none; animation: none; }
+
+/* Quiet mode, dim style "Fade the widgets" (Home.tsx, body.hearth-fade): the wallpaper stays bright, the clock dims and the
+   date, weather and widget backdrop fade out over 4 s; waking brings them back in 250 ms (a transition uses the target state's). */
+.clock__time, .clock__date, .clock__weather, .clock__scrim { transition: opacity 250ms ease-out; }
+.hearth-fade .clock__time { opacity: 0.35; transition: opacity 4s ease-in-out; }
+.hearth-fade .clock__date, .hearth-fade .clock__weather, .hearth-fade .clock__scrim { opacity: 0; transition: opacity 4s ease-in-out; }
