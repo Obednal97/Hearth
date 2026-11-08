@@ -1,5 +1,6 @@
 import {HomeKey} from './screens/HomeKey';
 import {Updates} from './screens/Updates';
+import {UPDATES_ENABLED} from './config/local';
 import {ExtraKeys} from './screens/ExtraKeys';
 import {setMonoIcons} from './lib/monoicon';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'preact/hooks';
@@ -2020,7 +2021,7 @@ export function App () {
 		const ctl = noticeCtl.current;
 		const justOn = config.updateNotify && !noticePrev.current;
 		noticePrev.current = config.updateNotify;
-		if (!config.updateNotify) return;
+		if (!UPDATES_ENABLED || !config.updateNotify) return;          // local build: no update notice (config/local.ts)
 		if (justOn) { saveNoticeState({checkedAt: 0, notified: readNoticeState().notified}); ctl.attempt = 0; }          // switched on just now: read at once, whatever date the last read had
 		let disposed = false;
 		const arm = () => {
@@ -2057,6 +2058,7 @@ export function App () {
 
 	// Test 48 (Tests tab) pretends an older version and asks for the pop-up through this event; the pop-up is the real one.
 	useEffect(() => {
+		if (!UPDATES_ENABLED) return undefined;          // local build: no update notice (config/local.ts)
 		const on = (ev: Event) => { const v = (ev as CustomEvent).detail; if (typeof v === 'string' && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v)) setNoticeVersion(v); };
 		document.addEventListener('hearth-notice-test', on);
 		return () => document.removeEventListener('hearth-notice-test', on);
@@ -2158,7 +2160,7 @@ export function App () {
 			{screen === 'essedit' && <EssentialsEdit chosen={essentialIds(config)} onChange={(list) => patchConfig({essentials: list})} onClose={() => setScreen('settings')} />}
 			{screen === 'preload' && <Preload apps={apps} onClose={() => setScreen('settings')} onChanged={(n) => setConfig((c) => { if (c.preloadOff === n) return c; const next = {...c, preloadOff: n}; saveConfig(next); return next; })} onToast={showToast} />}
 			{screen === 'links' && <LinkForm key={linkEdit} editId={linkEdit} links={config.links} onChange={(list) => patchConfig({links: list})} onToast={showToast} onClose={() => setScreen('settings')} renderPhone={(onPicture, onBack) => <PhoneUpload mode="icon" onClose={onBack} getLook={() => buildLook(homeItems, config.favourites, appearance, timeFormat, new Date())} onSetWallpaper={onPicture} />} />}
-			{screen === 'updates' && <Updates debug={config.showDebug} paused={!!notice} notify={setNotice} closeNotice={() => setNotice(null)} onClose={() => setScreen('settings')} />}
+			{UPDATES_ENABLED && screen === 'updates' && <Updates debug={config.showDebug} paused={!!notice} notify={setNotice} closeNotice={() => setNotice(null)} onClose={() => setScreen('settings')} />}
 			{screen === 'extrakeys' && <ExtraKeys targets={remapTargets} model={config.remoteModel} onModel={onRemoteModel} paused={!!notice} onLgHomeCheck={askLgHome} onClose={() => { setExtraRev((n) => n + 1); setScreen('settings'); }} onToast={showToast} />}
 			{screen === 'themes' && <Picker forTheme onChoose={() => undefined} onClose={() => setScreen('settings')} onTheme={(path) => loadThemeZip(path, apps.map((a) => a.id)).then((outcome: LoadOutcome) => {
 				if (outcome.ok) { setScreen('settings'); afterTheme(outcome, tt('app.themeLoaded')); }

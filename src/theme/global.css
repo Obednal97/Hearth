@@ -1017,3 +1017,7 @@ html.videowall .homeprev .wallpaper__layer, html.videoblack .homeprev .wallpaper
 .picker__row--black { box-shadow: 0 0 0 2px rgba(255,255,255,0.18); }
 .picker__row--black.picker__row--focused { box-shadow: 0 0 0 5px #ffffff; }
 .picker__row--black .picker__label, .picker__row--black .picker__detail { color: #ffffff; }
+
+/* ---------- local build ---------- */
+/* the line under every Settings and picker title: was 19 px and muted, too small from the sofa */
+.settings__hint { font-size: 26px; color: var(--color-text-secondary); }
