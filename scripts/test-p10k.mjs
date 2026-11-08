@@ -17,7 +17,7 @@ eq(a.ROOT_OPTIONS.slice().sort(), ['homeApp', 'homeKey', 'keepReady', 'keepRelau
 eq(a.DEFAULT_CONFIG.showDebug, false, 'the Debug tab is off by default');
 const sysRows = a.optionsFor('system', a.DEFAULT_CONFIG);
 const undoRow = sysRows.splice(sysRows.findIndex((o) => o.id === 'undoAll'), 1)[0];
-eq([undoRow.id, undoRow.grouped, sysRows.length === sysRows.findIndex((o) => o.id === 'keepRelaunch') + 1, sysRows.findIndex((o) => o.id === 'showDebug') + 1 === sysRows.findIndex((o) => o.id === 'homeKey')], ['undoAll', undefined, true, true], 'p55-T5: Uninstall Hearth / undo all is the last System row, outside every group (p39: it sat in group Hearth after the Debug switch)');
+eq([undoRow.id, undoRow.grouped, sysRows.length === sysRows.findIndex((o) => o.id === 'plexAccount') + 1,          /* local build: the Plex group is the last group */ sysRows.findIndex((o) => o.id === 'showDebug') + 1 === sysRows.findIndex((o) => o.id === 'homeKey')], ['undoAll', undefined, true, true], 'p55-T5: Uninstall Hearth / undo all is the last System row, outside every group (p39: it sat in group Hearth after the Debug switch)');
 const row = sysRows.find((o) => o.id === 'showDebug');
 eq([row.id, row.label], ['showDebug', 'Show the Debug tab'], 'p21: its switch is a System row in the Hearth group');
 eq(a.applyPref(a.DEFAULT_CONFIG, 'showDebug', 'ok').showDebug, true, 'OK turns it on');

@@ -197,6 +197,9 @@ export interface UserConfig {
 	favAlign: FavAlign;
 	/** p51: where the rows of the Home screen sit when they are shorter than the screen (the favourites row has `favAlign`); default centre = the look before p51 */
 	homeAlign: FavAlign;
+	/** local build: a "Continue Watching" row from Plex above the apps (needs a Plex sign-in, Settings → System → Plex).
+	 *  The Plex token and server are kept by lib/plex.ts under their own storage keys, never here. */
+	continueWatching: boolean;
 	/** a watcher opens this launcher whenever LG Home comes to the front (kept running whenever the launcher opens) */
 	replaceHome: boolean;
 	/** "Set Hearth as the TV's Home app" (experimental, webOS 4.x; PR #18): Hearth's id is in the TV's Home app setting; see src/homeapp */
@@ -401,6 +404,7 @@ export const DEFAULT_CONFIG: UserConfig = {
 	textSize: 'medium',
 	favAlign: 'center',
 	homeAlign: 'center',
+	continueWatching: false,
 	replaceHome: false,
 	homeApp: false,
 	homeAppPrevious: '',
@@ -496,8 +500,8 @@ export const TV_STATE_KEYS: readonly (keyof UserConfig)[] = [
 	'replaceHome', 'homeApp', 'homeAppPrevious', 'preloadOff', 'keepReady', 'keepRelaunch', 'passiveHome', 'takeoverHome', 'samHome', 'screensaver', 'screensaverSource', 'screensaverInterval', 'screensaverShuffle',
 	'screensaverCare', 'screensaverPowerOff', 'screensaverDim', 'screensaverDimLevel', 'screensaverFit', 'screensaverRecursive', 'powerOnApp', 'powerOnNetwork', 'remoteModel', 'remap', 'remapKept', 'videoWall', 'videoWallPath', 'defaultsV'];
 
-/** Fields left alone by the P41f reset: the user's own apps, order, names and favourites, and everything installed on the TV (TV_STATE_KEYS). p28 (W-J): `favAlign` is a Look row, so the reset now resets it too; `textSize` (System) stays. */
-const KEPT_ON_RESET: readonly (keyof UserConfig)[] = (['appIds', 'hiddenIds', 'sourceIds', 'tileOrder', 'essentials', 'favourites', 'sourceEdits', 'appEdits', 'links', 'closeHome', 'tvApps', 'showDebug', 'language', 'hideSettings'] as (keyof UserConfig)[])
+/** Fields left alone by the P41f reset: the user's own apps, order, names and favourites, and everything installed on the TV (TV_STATE_KEYS). p28 (W-J): `favAlign` is a Look row, so the reset now resets it too; `textSize` (System) stays. Local build: Continue Watching goes with the Plex sign-in. */
+const KEPT_ON_RESET: readonly (keyof UserConfig)[] = (['appIds', 'hiddenIds', 'sourceIds', 'tileOrder', 'essentials', 'favourites', 'sourceEdits', 'appEdits', 'links', 'closeHome', 'tvApps', 'showDebug', 'language', 'hideSettings', 'continueWatching'] as (keyof UserConfig)[])
 	.concat(TV_STATE_KEYS as (keyof UserConfig)[]).concat(['textSize']);
 
 /** P41f: the saved settings with every look, widget, wallpaper, home-row and quiet-mode value at its default. */
@@ -610,6 +614,7 @@ export function sanitiseConfig (parsed: ParsedConfig): UserConfig {
 		favAlign: parsed.favAlign && (FAV_ALIGN_VALUES as readonly string[]).includes(parsed.favAlign) ? (parsed.favAlign as FavAlign) : 'center',
 		homeAlign: parsed.homeAlign && (FAV_ALIGN_VALUES as readonly string[]).includes(parsed.homeAlign) ? (parsed.homeAlign as FavAlign) : 'center',
 		showDebug: parsed.showDebug === true,
+		continueWatching: parsed.continueWatching === true,          // local build
 		replaceHome: parsed.replaceHome === true,
 		homeApp: parsed.homeApp === true,
 		homeAppPrevious: typeof parsed.homeAppPrevious === 'string' && /^[A-Za-z0-9._-]+$/.test(parsed.homeAppPrevious) ? parsed.homeAppPrevious : '',

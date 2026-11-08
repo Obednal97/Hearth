@@ -70,11 +70,13 @@ export interface SystemInfo {
 	/** free memory in MB (-1: could not be read; undefined: not read yet) */
 	/** what the TV said when it could not (shown under a greyed-out row) */
 	rootDetail?: string;
+	/** local build: the Plex server Continue Watching is read from (null: not signed in; undefined: not known yet) */
+	plexServer?: string | null;
 }
 
 /** The options that run shell commands, so they can't work without root. */
 /** System rows that stay while root has failed (P83). */
-export const NO_ROOT_ROWS = ['textSize', 'updates', 'updateNotify', 'numberKeys', 'language', 'languageRemove', 'tvApps', 'noRootGuide', 'showDebug'];
+export const NO_ROOT_ROWS = ['textSize', 'updates', 'updateNotify', 'numberKeys', 'language', 'languageRemove', 'tvApps', 'noRootGuide', 'showDebug', 'continueWatching', 'plexAccount'];     // Continue Watching (local build): Plex works over the network
 export const ROOT_OPTIONS = ['remap', 'replaceHome', 'samHome', 'homeApp', 'homeKey', 'preload', 'keepReady', 'keepRelaunch', 'passiveHome', 'tvInput', 'powerOnApp', 'lgLogo', 'quietPowerOff', 'screensaver', 'screensaverPictures', 'screensaverInterval', 'screensaverShuffle', 'screensaverCare', 'screensaverFit', 'screensaverDim', 'screensaverPowerOff', 'screensaverShow', 'undoAll'];
 
 
@@ -696,6 +698,13 @@ const BASE_PREFS: PrefDef[] = [
 		id: 'settingsImport', tab: 'system', kind: 'action',
 		text: () => td('act.import')
 	},
+	// local build: Continue Watching (Plex)
+	toggle('continueWatching', 'system',
+		(c) => c.continueWatching, (c, v) => ({...c, continueWatching: v})),
+	{
+		id: 'plexAccount', tab: 'system', kind: 'action',
+		text: (_c, info) => (info && info.plexServer ? td('pref.plexSignedIn', {server: info.plexServer}) : td('pref.plexNotSignedIn'))
+	},
 	toggle('showDebug', 'system',
 		(c) => c.showDebug, (c, v) => ({...c, showDebug: v})),
 	{
@@ -730,6 +739,7 @@ const LAYOUT: [PrefTab, string, string[]][] = [
 	['system', 'Remote control', ['homeKey', 'remap', 'numberKeys', 'passiveHome']],
 	['system', 'TV start', ['tvApps', 'noRootGuide', 'tvInput', 'replaceHome', 'samHome', 'powerOnApp', 'lgLogo', 'homeApp']],
 	['system', 'Memory', ['preload', 'keepReady', 'keepRelaunch']],
+	['system', 'Plex', ['continueWatching', 'plexAccount']],          // local build
 	['system', '', ['undoAll']]
 ];          // p55-T5 (user 2026-12-06): undoAll is a row outside every group, last in System (old, p39: last row of group Hearth after showDebug; before: ['system', '', ['undoAll']])
 
