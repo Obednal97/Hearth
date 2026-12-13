@@ -6,11 +6,11 @@ A personal fork of **[Hearth for WebOS](https://github.com/rudra-avatar/Hearth)*
 
 For what Hearth is, how to install it and how every setting works, read the [upstream README](https://github.com/rudra-avatar/Hearth#readme) and the [Hearth guides](https://rudra-avatar.github.io/Hearth/). This page covers only what this fork adds or changes.
 
-**Base:** Hearth **2.2.0** plus 5 commits. Built and used daily on an LG webOS 4.5 TV (Chrome 53), rooted with the Homebrew Channel.
+**Base:** Hearth **2.3.1** plus 4 commits. Built and used daily on an LG webOS 4.5 TV (Chrome 53), rooted with the Homebrew Channel.
 
 ![Home screen with a moving background and the Continue Watching row](screenshots/moving-background.webp)
 
-<sub>One 60-second background loop, sped up 8x.</sub>
+<sub>One 60-second background loop behind Home (upstream's video wallpaper), sped up 8x.</sub>
 
 ## What this fork adds
 
@@ -31,27 +31,6 @@ A row of what you are part-way through on Plex, shown above the apps.
 
 This was offered upstream as [#17](https://github.com/rudra-avatar/Hearth/pull/17) and declined (bundle size, network use and keeping a token), so it lives here.
 
-### Moving backgrounds (video wallpapers)
-
-Use looping videos as the home screen background.
-
-- *Settings, Wallpaper* has a **Moving backgrounds folder** (`/media/developer/hearth-videos` on the TV), and any folder you browse lists its `.mp4`, `.webm` and `.mov` files. Pick one video, or *Play every video in this folder*.
-- A picture with the same name as a video (`.jpg`, `.jpeg` or `.png`) is its poster: shown while the video starts, and again if it fails or stalls.
-- *Change video*: never, each time you come Home after 5 minutes away, or every 10, 30 or 60 minutes. *Shuffle* works as for slideshows.
-- *Shade for moving backgrounds* (on by default) adds a soft glow behind the clock and a deeper fade behind the apps so text stays readable.
-- Only one video element exists, and only while Hearth is on screen, so the decoder is free for other apps. On a webOS 4.5 TV the whole TV sits at about 9% CPU with a video playing behind Home.
-- Loops must be seamless in the file itself.
-
-![The Moving backgrounds folder in the picker, previewing a video behind the list](screenshots/moving-backgrounds-picker.jpg)
-
-### Live-preview wallpaper picker
-
-- Moving the highlight shows that choice behind the list. Nothing is saved until you press OK, so opening the picker and pressing Back changes nothing.
-- The list sits on a dark panel with Settings hidden while you pick.
-- Upstream's advice box is replaced by a one-line hint: *Move to preview, OK chooses, Back returns*.
-
-![Wallpaper picker: upstream 2.1.5 next to this fork](screenshots/compare-picker.jpg)
-
 ### Quiet mode: "Fade the widgets"
 
 A second dim style for quiet mode (*Settings, Look, Quiet mode: dim style*):
@@ -67,10 +46,10 @@ It uses quiet mode's own timer and wake, so nothing else runs in the background.
 
 ## Changed defaults
 
-| | Upstream 2.2.0 | This fork |
+| | Upstream 2.3.1 | This fork |
 | --- | --- | --- |
 | Screen saver | On (rooted TVs) | Off. An explicit On is kept |
-| Check for updates | Shown | Hidden: it would install the plain upstream release over this build. Update by building this fork |
+| Check for updates and the update notice | Shown (the notice is off by default) | Hidden: they would offer the plain upstream release over this build. Update by building this fork |
 | Option descriptions | 20 px | 22 px |
 | Line under each Settings and picker title | 19 px, muted | 26 px, easier to read from the sofa |
 | Reassign remote buttons (the key filter) | Taken out once; buttons must be mapped again with *Map additional keys* | Kept as it is, so buttons mapped with it keep working (`KEEP_KEY_FILTER`) |
@@ -85,7 +64,7 @@ Same as upstream:
 npm install
 npm run build        # dist/: app.js for Chrome 53+, app.legacy.js for webOS 3.x
 npm run package      # build/tld.my.customlauncher_<version>_all.ipk
-npm run test:local   # this fork's tests (Plex, moving backgrounds, settings)
+npm run test:local   # this fork's tests (Plex, quiet mode, settings)
 npm test             # upstream's tests
 ```
 
@@ -95,12 +74,12 @@ Install the ipk as the upstream README describes. It uses the same app ID as Hea
 
 The fork is a few commits on top of an upstream release tag, rebased onto each new release. To keep that cheap:
 
-- Our code sits in our own files (`src/config/local.ts`, `src/lib/plex.ts`, `src/lib/videowall.ts`, `src/hooks/useContinueWatching.ts`, `src/components/VideoWallpaper.tsx` and others), with one-line hooks into upstream files.
+- Our code sits in our own files (`src/config/local.ts`, `src/lib/plex.ts`, `src/hooks/useContinueWatching.ts`, `src/components/ContinueRow.tsx` and others), with one-line hooks into upstream files.
 - Upstream code we don't use is switched off by a condition, not deleted (for example `UPDATES_ENABLED` in `src/config/local.ts`).
 - Our strings sit in one `local build` block at the end of `src/i18n/en.ts`, and our CSS in one section at the end of `src/theme/global.css`.
 - Our tests run from `test:local`; upstream's `test` line is untouched.
 - This page and its screenshots live in `.github/`, which GitHub shows in place of the root README, so upstream's `README.md` stays as it is.
-- The screenshots come from this build in a desktop browser at 1920x1080 (the moving clip is Hearth's screen laid over the source video), with demo data: made-up titles, Hearth's bundled public-domain photos as card art, and our own generated abstract loops as the moving backgrounds.
+- The screenshots come from this build in a desktop browser at 1920x1080 (the moving clip is Hearth's screen laid over the source video), with demo data: made-up titles, Hearth's bundled public-domain photos as card art.
 
 ## Contributed upstream
 
